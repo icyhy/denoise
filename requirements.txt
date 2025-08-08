@@ -1,0 +1,7 @@
+flask
+opencv-python
+pillow
+numpy==1.21.5
+flask-cors
+PyQt5
+PyQtWebEngine

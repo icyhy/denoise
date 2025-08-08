@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图像降噪处理系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部工具栏 -->
+        <div class="toolbar">
+            <input type="file" id="file-input" accept=".tif,.tiff" hidden>
+            <button id="select-file-btn">选择文件</button>
+            <input type="text" id="file-path" placeholder="未选择文件" readonly>
+            <button id="process-btn" disabled>处理图像</button>
+        </div>
+
+        <!-- 中间区域：文件列表 + 图像预览 -->
+        <div class="middle-area">
+            <!-- 文件列表栏 -->
+            <div class="file-list-container">
+                <div class="file-list-section">
+                    <h3>原始文件</h3>
+                    <ul id="original-file-list" class="file-list"></ul>
+                </div>
+                <div class="file-list-section">
+                    <h3>处理后文件</h3>
+                    <ul id="processed-file-list" class="file-list"></ul>
+                </div>
+            </div>
+
+            <!-- 图像预览区域 -->
+            <div class="preview-area">
+                <div class="image-container">
+                    <h3>原始图像</h3>
+                    <div class="image-box" id="original-image"></div>
+                    <div class="slider-container">
+                        <input type="range" id="original-slider" min="0" max="0" value="0">
+                        <span id="original-frame">帧: 0/0</span>
+                    </div>
+                </div>
+                <div class="image-container">
+                    <h3>处理结果</h3>
+                    <div class="image-box" id="result-image"></div>
+                    <div class="slider-container">
+                        <input type="range" id="result-slider" min="0" max="0" value="0">
+                        <span id="result-frame">帧: 0/0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部状态栏 -->
+        <div class="status-bar">
+            <p id="status-message">就绪</p>
+            <div class="progress-container">
+                <div id="progress-bar"></div>
+                <span id="progress-text">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=9.0"></script>
+</body>
+</html>
